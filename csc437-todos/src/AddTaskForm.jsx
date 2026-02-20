@@ -10,14 +10,14 @@ function AddTaskForm({ onNewTask }) {
   }
 
   return (
-    <div className="flex gap-2 mb-4">
+    <div className="flex gap-2">
       <input
         type="text"
         value={taskName}
         onChange={(e) => setTaskName(e.target.value)}
         placeholder="New task name"
         aria-label="New task name"
-        className="border border-gray-300 rounded px-2 py-1"
+        className="border border-gray-300 rounded px-2 py-1 flex-1"
       />
 
       <button

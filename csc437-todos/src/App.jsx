@@ -2,6 +2,7 @@ import { useState } from "react";
 import { nanoid } from "nanoid";
 import AddTaskForm from "./AddTaskForm";
 import TodoItem from "./TodoItem";
+import Modal from "./Modal";
 
 const INITIAL_TASKS = [
   { id: "todo-0", name: "Eat", isComplete: true },
@@ -11,6 +12,7 @@ const INITIAL_TASKS = [
 
 function App() {
   const [taskList, setTaskList] = useState(INITIAL_TASKS);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   function addTask(taskName) {
     const newTask = {
@@ -19,25 +21,32 @@ function App() {
       isComplete: false,
     };
     setTaskList([...taskList, newTask]);
+    setIsModalOpen(false); // close modal after add
   }
 
   function toggleTaskCompleted(id) {
-    const updatedTasks = taskList.map((task) =>
-      id === task.id
-        ? { ...task, isComplete: !task.isComplete }
-        : task
+    setTaskList(
+      taskList.map((task) =>
+        task.id === id
+          ? { ...task, isComplete: !task.isComplete }
+          : task
+      )
     );
-    setTaskList(updatedTasks);
   }
 
   function deleteTask(id) {
-    const updatedTasks = taskList.filter((task) => task.id !== id);
-    setTaskList(updatedTasks);
+    setTaskList(taskList.filter((task) => task.id !== id));
   }
 
   return (
     <main className="m-4">
-      <AddTaskForm onNewTask={addTask} />
+      <button
+        onClick={() => setIsModalOpen(true)}
+        className="mb-4 bg-blue-500 text-white px-3 py-1 rounded
+                   hover:bg-blue-600 active:bg-blue-700"
+      >
+        Add Task
+      </button>
 
       <section>
         <h1 className="text-xl font-bold mb-2">To do</h1>
@@ -54,6 +63,14 @@ function App() {
           ))}
         </ul>
       </section>
+
+      <Modal
+        headerLabel="Add Task"
+        isOpen={isModalOpen}
+        onCloseRequested={() => setIsModalOpen(false)}
+      >
+        <AddTaskForm onNewTask={addTask} />
+      </Modal>
     </main>
   );
 }
